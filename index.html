@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoneyMaint — Budget, Expenses & Money Health</title>
+<meta name="description" content="A private, offline-first budget and expense tracker: income sources, budgets vs actuals, loans with EMI and prepayment maths, investments, goals and personalised advice to earn more and spend less.">
+<meta name="theme-color" content="#0e9f6e">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg?v=1.1.1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon.svg?v=1.1.1">
+<link rel="stylesheet" href="assets/css/app.css?v=1.1.1">
+</head>
+<body>
+
+<!-- ===================== icon sprite ===================== -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/><path d="M6 6V5a2 2 0 012-2h9"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16l4-5 3.5 2.5L18 7"/><circle cx="18" cy="7" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-9-9v9z"/><path d="M12 3a9 9 0 019 9h-9z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 4.9L19 9.8l-4.1 1.9L12 17l-1.9-5.3L6 9.8l4.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M5 16l.6 1.6 1.6.6-1.6.6L5 21l-.6-1.8-1.6-.6 1.6-.6z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5L9.5 17 4 11.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M7.5 13.5L12 9l4.5 4.5"/><path d="M4 4h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.6 3.6a2.1 2.1 0 013 3L7.5 18.7 3 20l1.3-4.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6h17"/><path d="M8.5 6V3.8h7V6"/><path d="M6 6l1 14.2h10L18 6"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4"/><path d="M6 10l6-6 6 6"/></symbol>
+    <symbol id="i-piggy" viewBox="0 0 24 24"><path d="M4.5 12.5a6.5 6.5 0 0113 0v3a4 4 0 01-4 4H8.5a4 4 0 01-4-4z"/><path d="M17.5 12h3"/><path d="M9 10.5h.01" stroke-width="2.4"/><path d="M4.5 12.5H3M9.5 19.5V21M14 19.5V21"/><circle cx="17.5" cy="4.5" r="2.2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8"/><path d="M4 7h16"/><path d="M7 7l-3.2 6.5h6.4z"/><path d="M17 7l-3.2 6.5h6.4z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M12 14h2M16.5 14h.5M7.5 17.5h2M12 17.5h2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16l1.6-5.2A2 2 0 017.5 9.3h9a2 2 0 011.9 1.5L20 16"/><path d="M3 16h18v3h-2.5M6.5 19H3v-3"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M7.5 9.5L9 5h6l1.5 4.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l8 3v6.2c0 4.8-3.4 7.8-8 9.2-4.6-1.4-8-4.4-8-9.2V5.8z"/><path d="M8.8 12l2.3 2.3 4.4-4.6"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M20 4L8.2 16.8M20 20L8.2 7.2M8.3 8.3l2.4 2.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="6"/><path d="M15.6 5.2a6 6 0 010 11.6"/><circle cx="13.5" cy="14.5" r="6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5a2 2 0 012-2h3a2 2 0 012 2v2"/><path d="M3 12h18M10.5 12v2h3v-2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.6-6.1"/><path d="M20.5 3.5V9H15"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.6 5.4a5 5 0 00-7.1 0L12 6.9l-1.5-1.5a5 5 0 10-7.1 7.1L12 21l8.6-8.5a5 5 0 000-7.1z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6.5 9V3h11v6"/><path d="M6.5 18H4V9h16v9h-2.5"/><rect x="6.5" y="14" width="11" height="7" rx="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9 9 0 1110.8 3a7.2 7.2 0 0010.2 10.2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h9l-1 3h7v8h-7l1 3H5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div><strong>MoneyMaint</strong><span>Budget &amp; money health</span></div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-view="dashboard"><svg class="i"><use href="#i-grid"/></svg>Dashboard</a>
+      <a href="#/transactions" data-view="transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+      <a href="#/budget" data-view="budget"><svg class="i"><use href="#i-wallet"/></svg>Budget</a>
+      <a href="#/income" data-view="income"><svg class="i"><use href="#i-trend"/></svg>Income</a>
+      <div class="nav-sep"></div>
+      <a href="#/loans" data-view="loans"><svg class="i"><use href="#i-bank"/></svg>Loans</a>
+      <a href="#/investments" data-view="investments"><svg class="i"><use href="#i-chart"/></svg>Investments</a>
+      <a href="#/goals" data-view="goals"><svg class="i"><use href="#i-target"/></svg>Goals</a>
+      <div class="nav-sep"></div>
+      <a href="#/plan" data-view="plan"><svg class="i"><use href="#i-sparkles"/></svg>Improve</a>
+      <a href="#/reports" data-view="reports"><svg class="i"><use href="#i-pie"/></svg>Reports</a>
+      <a href="#/settings" data-view="settings"><svg class="i"><use href="#i-settings"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="mini-health" id="miniHealth"></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="month-nav">
+        <button class="icon-btn" data-action="prev-month" aria-label="Previous month"><svg class="i" style="width:15px;height:15px;transform:rotate(180deg)"><use href="#i-arrow-right"/></svg></button>
+        <input type="month" id="monthInput" aria-label="Selected month">
+        <button class="icon-btn" data-action="next-month" aria-label="Next month"><svg class="i" style="width:15px;height:15px"><use href="#i-arrow-right"/></svg></button>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip" id="currencyChip" title="Display currency"><span class="dot"></span>INR</span>
+      <button class="icon-btn" id="themeBtn" data-action="toggle-theme" aria-label="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="btn btn-primary" data-action="add-transaction"><svg class="i"><use href="#i-plus"/></svg><span>Add</span></button>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<button class="fab" data-action="add-transaction" aria-label="Add transaction">+</button>
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileJson" accept=".json,application/json" hidden>
+<input type="file" id="fileCsv" accept=".csv,text/csv" hidden>
+
+<script src="assets/js/util.js?v=1.1.1"></script>
+<script src="assets/js/store.js?v=1.1.1"></script>
+<script src="assets/js/finance.js?v=1.1.1"></script>
+<script src="assets/js/charts.js?v=1.1.1"></script>
+<script src="assets/js/forms.js?v=1.1.1"></script>
+<script src="assets/js/views.js?v=1.1.1"></script>
+<script src="assets/js/cloud.js?v=1.1.1"></script>
+<script src="assets/js/app.js?v=1.1.1"></script>
+</body>
+</html>

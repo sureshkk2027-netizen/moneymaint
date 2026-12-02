@@ -1,0 +1,38 @@
+{
+  "name": "MoneyMaint — Budget & Money Health",
+  "short_name": "MoneyMaint",
+  "description": "Private, offline-first income and expense tracker with budgets, loans, investments, goals and personalised advice.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0e9f6e",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add transaction",
+      "short_name": "Add",
+      "url": "./index.html#/transactions"
+    },
+    {
+      "name": "Budget",
+      "short_name": "Budget",
+      "url": "./index.html#/budget"
+    },
+    {
+      "name": "Improve my money",
+      "short_name": "Improve",
+      "url": "./index.html#/plan"
+    }
+  ]
+}
